@@ -1,6 +1,6 @@
 # bar-caelestial-w11-beta01
 <h1><b>RICE WINDOWS 11 INSPIRED IN RICE LINUX CAELESTIAL SHELL</b></h1>
-oh hello dear this my rice windows bar inspired in caelestial in while it´s a beta but so long time a will post other configs if would like my config you can copied
+oh hello dear this my rice windows bar inspired in caelestial in while it´s a beta but so long time a will post other configs if would like my config you can copy
 <h1>This Is My YASB Bar Inspired In Caelestial Shell</h1>
 <h2>In The Moment It´s working in bottom bar not in left bar</h2>
 
