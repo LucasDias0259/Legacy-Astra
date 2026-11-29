@@ -1,0 +1,75 @@
+================================================================
+ ATALHOS DA BARRA CELESTIAL - WINDOWS 11 (YASB)
+ Arquivo base: config.yaml
+ Gerado em: 28/11/2026
+================================================================
+
+ATALHOS DE TECLADO (keybindings)
+----------------------------------------------------------------
+ Atalho              Acao                              Widget
+ ------------------  --------------------------------  -----------------
+ Alt + F10           Abre/fecha a galeria de wallpapers Wallpapers
+                     (abre na tela onde esta o cursor)
+
+ Alt + F1            Abre/fecha o menu de midia        Media Lite
+                     (abre na tela onde esta o cursor)
+ Alt + F7            Play / Pause                      Media Lite
+ Alt + F9            Abre a fonte da midia atual       Media Lite
+
+ Alt + F5            Aumenta o nivel de brilho         Brightness
+                     (proximo nivel da lista 0-100)
+ Alt + F4            Diminui o nivel de brilho         Brightness
+                     (nivel anterior da lista 0-100)
+ Alt + F6            Abre/fecha o menu de brilho       Brightness
+
+ Alt + Q             Abre/fecha o Quick Launch         Quick Launch
+                     (busca de apps, na tela ativa)
+ Ctrl + Alt + Espaco Abre/fecha o Quick Launch         Quick Launch
+                     (atalho alternativo, tela ativa)
+
+ Alt + N             Abre/fecha o menu de notificacoes Notifications
+                     (na tela ativa)
+
+ Alt + W             Abre/fecha o Window Switcher      Window Switcher
+                     (seletor de janelas, tela do cursor)
+
+OBS.: Os atalhos acima sao globais do Yasb (funcionam com a barra rodando),
+independente da janela em foco.
+
+ACOES COM O MOUSE (callbacks)
+----------------------------------------------------------------
+ Widget            Botao     Acao
+ ----------------  --------  ------------------------------------------
+ Workspaces        Esquerdo  Ativar workspace
+                   Direito   Abrir menu de contexto
+ Taskbar           Meio      Fechar app
+ Win Button (家)   Esquerdo  Abrir menu Iniciar
+ Brightness        Esquerdo  Abrir menu de brilho
+                   Direito   Alternar rotulo
+ Volume            Esquerdo  Abrir menu de volume
+                   Direito   Mudo/ativar som
+ Media Lite        Esquerdo  Abrir menu de midia
+ Wallpapers        Esquerdo  Abrir seletor de wallpapers
+ Quick Launch      Esquerdo  Abrir busca de apps
+ Notifications     Esquerdo  Abrir menu de notificacoes
+                   Direito   Alternar modo silencioso (DND)
+                   Meio      Alternar rotulo
+ Systray           Alt+Click Fixar/desafixar icone
+ Show Keyboard     Esquerdo  Abrir teclado virtual (osk)
+ GlazeWM Binding   Esquerdo  Proximo binding mode
+                   Direito   Desativar binding mode
+
+OBS.: O widget "Clock" nao esta listado em "widgets:" (so tem options),
+por isso seus cliques (esquerdo = rotulo, meio = timer, direito =
+calendario) podem nao funcionar ate o widget ser declarado.
+
+EXTRAS / OBSERVACOES
+----------------------------------------------------------------
+ - Niveis de brilho do Alt+F4 / Alt+F5:
+   0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 (%)
+ - Wallpapers usa o motor "wal" apos trocar a imagem:
+   wal -s -t -e -q -n -i {image}
+ - O arquivo wtm/config.yaml (GlazeWM) tambem tem keybindings proprios,
+   separados destes atalhos da barra.
+
+================================================================
