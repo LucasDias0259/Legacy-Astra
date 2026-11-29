@@ -1,0 +1,688 @@
+# ... o resto das suas configurações gerais da barra (bars, layout, etc) vem aqui abaixo ...
+show_systray: true
+watch_stylesheet: true
+watch_config: true
+debug: true
+update_check: true
+
+
+tooltip:
+  offset: 8
+  blur_effect:
+    enabled: true
+    dark_mode: true
+    round_corners: true
+    round_corners_type: "normal"
+    border_color: "#313244"
+
+
+bars:
+  primary-bar:
+    enabled: true
+    screens: ["primary"]
+    class_name: yasb-bar
+    style: "adaptive"
+    alignment:
+      position: bottom
+      align: center
+    animation:
+      enabled: true
+      duration: 200
+    blur_effect:
+      enabled: false
+      dark_mode: false
+      round_corners: false
+      border_color: None
+    window_flags:
+      always_on_top: false
+      windows_app_bar: true
+      auto_hide: false
+    dimensions:
+      width: "100%"
+      height: 32
+    padding:
+      top: 0
+      left: 0
+      bottom: 0
+      right: 0
+    widgets:
+      left:
+        ["win_button","window_switcher","windows_workspaces","taskbar"]
+      center:
+        ["active_window","clock","brightness"]
+      right:
+        ["lines","systray","audio_visualizer","media_lite","showkeyboard",
+          #window_switcher
+          "wallpapers",
+          "quick_launch",
+          "volume",
+          "battery",
+          "notifications"
+        ]
+  
+widgets:
+  windows_workspaces:
+      type: "yasb.windows_desktops.WorkspaceWidget"
+      options:
+        label_workspace_btn: ""
+        label_workspace_active_btn: ""
+        callbacks:
+          on_left: "activate_workspace"
+          on_middle: "do_nothing"
+          on_right: "toggle_context_menu"
+
+  wallpapers:
+      type: "yasb.wallpapers.WallpapersWidget"
+      options:
+        label: "<span>󰸉</span>"
+        image_path: "C:/Users/daned/OneDrive/Imagens/custom wallpapers" 
+        engine:
+          enabled: true
+          animation: "split"
+        gallery:
+          type: "strip"
+          image_width: 269
+          accent_color: "auto"
+          orientation: "portrait"
+          image_corner_radius: 10
+        keybindings:
+        - keys: alt+F10
+          action: toggle_gallery
+          screen: cursor
+        run_after:
+        - 'wal -s -t -e -q -n -i {image}'
+  win_button:
+      type: "yasb.custom.CustomWidget"
+      options:
+        label: "家"
+        label_alt: "家"
+        class_name: "win_button"
+        callbacks:
+          on_left: "exec start_menu"
+  lines:
+    type: "yasb.custom.CustomWidget"
+    options:
+      label: "\u007c"
+      label_alt: "\u007c"
+      class_name: "separator-widget"
+      callbacks:
+        on_left: "do_nothing"
+  
+  disk:
+    type: "yasb.disk.DiskWidget"
+    options:
+        label: "<span>\uf0c7</span>"
+        label_alt: "<span>\udb82\ude23</span>"
+        update_interval: 60
+        group_label:
+          volume_labels: ["C", "D", "E", "F"]
+          show_label_name: true
+          blur: True
+          round_corners: True
+          round_corners_type: "small"
+          border_color: "System"
+          alignment: "right"
+          direction: "down"
+        callbacks:
+          on_left: "toggle_group"
+          on_middle: "toggle_label"
+  
+
+  volume:
+    type: yasb.volume.VolumeWidget
+    options:
+      label: "<span>{icon}</span> {level}"
+      label_alt: "{level}"
+      tooltip: true
+      icons:
+        "muted": "\uf026" # Icon for muted
+        "10": "\uf026"  # Icon for 0-10% volume
+        "30": "\uf026"  # Icon for 11-30% volume
+        "60": "\uf026"  # Icon for 31-60% volume
+        "100": "\uf026" # Icon for 61-100% volume
+      callbacks:
+        on_left: toggle_volume_menu
+        on_right: toggle_mute
+      audio_menu:
+        blur: true
+        round_corners: true
+        round_corners_type: normal
+        border_color: system
+        alignment: center
+        direction: down
+        show_apps: true
+        show_app_labels: false
+        show_app_icons: true
+        show_apps_expanded: false
+        app_icons:
+          toggle_down: "\uE972"
+          toggle_up: "\uE971"
+  
+  systray:
+    type: "yasb.systray.SystrayWidget"
+    options:
+      class_name: "systray"
+      label_collapsed: "\udb80\udd43"
+      label_expanded: "\udb80\udd40"
+      label_position: "left" # Can be "left" or "right"
+      icon_size: 18 # Can be any integer between 8 and 64
+      pin_click_modifier: "alt" # Can be "ctrl", "alt" or "shift"
+      show_unpinned: false
+      show_unpinned_button: true
+      show_battery: false
+      show_in_popup: 1
+      show_volume: false
+      show_network: true
+      use_hook: true
+      icons_per_row: 3
+      show_network: false
+      use_hook: false # Whether to use the new systray hook instead of the legacy systray monitor
+      hide_icons: [] # Optional, list of process names to hide (e.g. ["discord"])
+      popup:
+        blur: false
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: None
+        alignment: "center"
+        direction: "down"
+        offset_top: 6
+        offset_left: 0        
+  
+  
+  battery:
+      type: "yasb.battery.BatteryWidget"
+      options:
+        label: "{icon} {percent}%"
+        label_alt: "{icon} {percent}% | time: {time_remaining}"
+        update_interval: 5000
+        hide_unsupported: True
+        time_remaining_natural: True
+        charging_options:
+          icon_format: "{charging_icon}"
+        status_icons:
+          icon_charging: "\udb85\udc0c"
+          icon_critical: "\ueba1"
+          icon_low: "\ueba3"
+          icon_medium: "\ueba6"
+          icon_high: "\ueba9"
+          icon_full: "\uebaa"
+        status_thresholds:
+          critical: 10
+          low: 25
+          medium: 75
+          high: 95
+          full: 100
+  
+
+  update:
+      type: "yasb.update_check.UpdateCheckWidget"
+      options:
+        winget_update:
+          enabled: true
+          label: "<span>\uf0ab</span>{count}"
+          interval: 30
+          exclude: []
+        windows_update:
+          enabled: true
+          label: "<span>\uf0ab</span>{count}"
+          interval: 240
+          exclude: []
+
+  
+  taskbar:
+        type: "yasb.taskbar.TaskbarWidget"
+        options:
+          icon_size: 18
+          animation:
+            enabled: true
+          preview:
+            enabled: true
+            width: 350
+            delay: 400
+            padding: 15
+          callbacks:
+            on_middle: "close_app"
+
+
+
+  showkeyboard:
+      type: "yasb.custom.CustomWidget"
+      options:
+        label: "\udb80\udf13"
+        label_alt: ""
+        class_name: "showkeyboard-widget"
+        callbacks:
+          on_left: "exec cmd /c osk"
+
+
+  lines:
+    type: "yasb.custom.CustomWidget"
+    options:
+      label: "\u007c"
+      label_alt: "\u007c"
+      class_name: "separator-widget"
+      callbacks:
+        on_left: "do_nothing"
+  
+  brightness:
+    type: "yasb.brightness.BrightnessWidget"
+    options:
+      label: "<span>{icon}</span>"
+      label_alt: "Brightness {percent}%"
+      tooltip: true
+      brightness_toggle_level:  [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
+      keybindings:
+      - keys: "alt+f5"
+        action: "toggle_level_next"
+      - keys: "alt+f4"
+        action: "toggle_level_prev"
+      - keys: "alt+f6"
+        action: "toggle_brightness_menu"
+      auto_light: false
+      auto_light_icon: "\udb80\udce1"
+      auto_light_night_level: 35
+      auto_light_night_start_time: "19:00"
+      auto_light_night_end_time: "06:45"
+      auto_light_day_level: 75
+      brightness_icons: [
+        "\udb80\udcde",  # Icon for 0-25% brightness
+        "\udb80\udcdd",  # Icon for 26-50% brightness
+        "\udb80\udcdf",  # Icon for 51-75% brightness
+        "\udb80\udce0"   # Icon for 76-100% brightness
+      ]
+      brightness_menu:
+        blur: true
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: "System"
+        alignment: "right"
+        direction: "top"
+        brightness_icon: "\ue706"
+        contrast_icon: "\ue7a1"
+      callbacks:
+        on_left: "toggle_brightness_menu"
+        on_right: "toggle_label"
+
+
+  
+
+  audio_visualizer:
+    type: "yasb.audio_visualizer.AudioVisualizerWidget"
+    options:
+      mirror: true
+      style: bars
+      height: 14
+      smoothness: 80
+      sensitivity: 50
+      auto_gain: true
+      framerate: 30
+      freq_min: 500
+      freq_max: 12000
+      hide_idle: true
+      hide_idle_after: 3000
+      channels: mono
+      mono_option: average
+      reverse: false
+      mirror: false
+      bars:
+        count: 12
+        width: 2
+        gap: 3
+  
+  control_center:
+    type: "yasb.control_center.ControlCenterWidget"
+    options:
+      label: "<span>\ueaf8</span>"
+      tooltip: true
+      sections_order:
+        - "system_controls"
+        - "quick_actions"
+        - "sliders"
+        - "power"
+        - "media"
+      popup:
+        alignment: "right"
+        direction: "up"
+        border_color: none
+        round_corners: true
+        blur: true
+        round_corners_type: normal
+        offset_top: 8
+        offset_left: 6
+      sections:
+        system_controls:
+          profile_image_size: 28
+          power_icon: "\uE7E8"
+          lock_icon: "\uE72E"
+          settings_icon: "\uE713"
+        quick_actions:
+          show: true
+          columns: 3
+          label_position: "default"
+          actions:
+            - id: "toggle_dnd"
+              label: "Do Not Disturb"
+              icon: "\uf285"
+            - id: "toggle_mute"
+              label: "Mute"
+              icon: "\ue74f"
+            - id: "toggle_mic_mute"
+              label: "Mic Mute"
+              icon: "\uF12E"
+            - id: "screenshot"
+              label: "Screenshot"
+              icon: "\ue91b"
+            - id: "touch_keyboard"
+              label: "Keyboard"
+              icon: "\uE765"
+            - id: "toggle_theme"
+              label: "Dark Mode"
+              icon: "\uE708"
+        sliders:
+          show: true
+          brightness:
+            show_slider: true
+            icon: "\uE706"
+            show_source_selector: true
+            source_selector_icon: "\uE972"
+          volume:
+            show_slider: true
+            icon: "\uE767"
+            show_source_selector: true
+            source_selector_icon: "\uE972"
+          microphone:
+            show_slider: true
+            icon: "\uE720"
+            show_source_selector: true
+            source_selector_icon: "\uE972"
+        media:
+          show: true
+          thumbnail_size: 36
+          thumbnail_radius: 4
+          icons:
+            prev_track: "\ue622"
+            next_track: "\ue623"
+            play: "\uf5b0"
+            pause: "\ue62e"
+        power:
+          show: true
+          power_plan_title: "Power Plan"
+          power_mode_title: "Power Mode"
+          button_menu_icon: "\ue76c"
+      callbacks:
+        on_left: "toggle_menu"
+
+
+  windows_workspaces:
+    type: "yasb.windows_desktops.WorkspaceWidget"
+    options:
+      label_workspace_btn: ""
+      label_workspace_active_btn: ""
+      callbacks:
+        on_left: "activate_workspace"
+        on_middle: "do_nothing"
+        on_right: "toggle_context_menu"
+
+  home:
+    type: yasb.home.HomeWidget
+    options:
+      label: "<span>家</span>"
+      menu_list:
+      - title: User Home
+        path: '~'
+      - title: Download
+        path: ~\Downloads
+      - title: Documents
+        path: ~\Documents
+      - title: Pictures
+        path: ~\Pictures
+      - title: Wallpapers
+        path: D:\OneDrive\Pictures\Wallpapers\Themes
+      system_menu: true
+      power_menu: false
+      blur: false
+      round_corners: true
+      round_corners_type: normal
+      border_color: System
+      alignment: left
+      offset_left: -5
+
+
+
+  media_lite:
+    type: "yasb.media_lite.MediaWidget"
+    options:
+      show_thumbnail: true
+      show_title: true
+      show_artist: false
+      scrolling_label: true
+      image_size: 26
+      thumbnail_corner_radius: 20
+      max_label_size: 20
+      tooltip: true
+      callbacks:
+        on_left: "toggle_media_menu"
+        on_middle: "do_nothing"
+        on_right: "do_nothing"
+      keybindings:
+        - keys: "alt+f1"
+          action: "toggle_media_menu"
+          screen: "cursor"
+        - keys: "alt+f7"
+          action: "toggle_play_pause"
+        - keys: "alt+f9"
+          action: "open_media_source"
+      media_menu:
+        blur: true
+        artwork_background: true
+        artwork_blur_radius: 24
+        artwork_dim: 0.55
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: "System"
+        alignment: "center"
+        direction: "up"
+        offset_top: 6
+        offset_left: 0
+        image_size: 160
+        thumbnail_corner_radius: 12
+        icons:
+          play: "\ue768"
+          pause: "\ue769"
+          prev_track: "\ue892"
+          next_track: "\ue893"
+          shuffle: "\ue8b1"
+          repeat: "\ue8ee"
+          repeat_one: "\ue8ed"
+          volume: "\ue767"
+          mute: "\ue994"
+  
+
+  active_window:
+    type: "yasb.active_window.ActiveWindowWidget"
+    class_name: "active_window"
+    options:
+      label: ""
+      rewrite:
+        - pattern: "^(.+?)\\.exe$"
+          replacement: "\\1"
+      label_alt: "[class_name='{win[class_name]}' exe='{win[process][name]}' hwnd={win[hwnd]}]"
+      label_no_window: ""
+      label_icon: True
+      label_icon_size: 16 
+      max_length: 10
+      max_length_ellipsis: "..."
+      monitor_exclusive: true
+      callbacks:
+        on_left: "do_nothing"
+        on_middle: "do_nothing"
+        on_right: "do_nothing"
+
+  quick_launch:
+      type: yasb.quick_launch.QuickLaunchWidget
+      options:
+        label: "<span>\uf002</span>"
+        search_placeholder: "Searching for your applications..."
+        max_results: 10
+        show_icons: true
+        icon_size: 35
+        compact_text: true
+        compact_mode: true
+        home_page: false
+        remember_last_query: false
+        providers:
+          apps:
+            enabled: true
+            prefix: '*'
+            priority: 0
+            show_recent: true
+            max_recent: 10
+            show_description: true
+        popup:
+          width: 600
+          height: 480
+          blur: true
+          round_corners: false
+          round_corners_type: small
+          border_color: system
+          dark_mode: false
+        callbacks:
+          on_left: toggle_quick_launch
+        keybindings:
+        - keys:   alt+q
+          action: toggle_quick_launch
+          screen: active
+        - keys: ctrl+alt+space
+          action: toggle_quick_launch
+          screen: active
+  
+  notifications:
+    type: "yasb.notifications.NotificationsWidget"
+    options:
+      label: "<span>\uf476</span>"
+      label_alt: ""
+      hide_empty: true
+      tooltip: true
+      menu:
+        blur: true
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: "System"
+        alignment: "top"
+        direction: "top"
+        offset_top: 10
+        offset_left: 0
+        app_icon_size: 16
+      icons:
+        new: "\udb80\udc9e"
+        default: "\udb80\udc9a"
+        dnd_on: "\udb80\udc9b"
+        dnd_off: "\udb80\udc9a"
+        dismiss: "\uf00d"
+      callbacks:
+        on_left: "toggle_menu"
+        on_right: "toggle_notification"
+        on_middle: "toggle_label"
+      keybindings:
+        - keys: "alt+n"
+          action: "toggle_menu"
+          screen: "active"
+
+  window_switcher:
+    type: "yasb.window_switcher.WindowSwitcherWidget"
+    options:
+      label: "<span>\uf2d2</span>"
+      icon_size: 84
+      max_visible_apps: 14
+      show_title: false
+      preview:
+        enabled: true
+        width: 360
+      keybindings:
+        - keys: "alt+w"
+          action: "toggle_window_switcher"
+          screen: "cursor"
+  
+  wm:
+    type: "yasb.grouper.GrouperWidget"
+    options:
+      class_name: "wm-pill"
+      widgets: ["glazewm_workspaces","glazewm_tiling_direction","glazewm_binding_mode"]
+      collapse_options:
+        enabled: false
+
+  glazewm_workspaces:
+    type: "glazewm.workspaces.GlazewmWorkspacesWidget"
+    options:
+      offline_label: "GlazeWM Offline"
+      hide_if_offline: true
+      monitor_exclusive: true
+      enable_scroll_switching: true
+      app_icons: 
+        enabled_populated: false
+        enabled_active: false
+        size: 16
+        max_icons: 0
+        hide_label: false
+        hide_duplicates: false
+        hide_floating: false
+
+      # By default workspace names are fetched from GlazeWM and "display_name" option takes priority over "name".
+      # However, you can customize populated and empty labels here using {name} and {display_name} placeholders if needed.
+      # {name} will be replaced with workspace name (index) from GlazeWM.
+      # {display_name} will be replaced with workspace display_name from GlazeWM.
+
+      # populated_label: "{name} {display_name} \uebb4"
+      # empty_label: "{name} {display_name} \uebb5"
+  glazewm_tiling_direction:
+    type: "glazewm.tiling_direction.GlazewmTilingDirectionWidget"
+    options:
+      horizontal_label: "\udb81\udce1"
+      vertical_label: "\udb81\udce2"
+  
+  glazewm_binding_mode:
+    type: "glazewm.binding_mode.GlazewmBindingModeWidget"
+    options:
+      hide_if_no_active: false
+      label_if_no_active: "No binding mode active"
+      default_icon: "\uf071"
+      icons: 
+        none: ""
+        resize: "\uf071"
+        pause: "\uf28c"
+      binding_modes_to_cycle_through: [
+        "none", # none handles if no binding mode is active
+        "resize",
+        "pause"
+      ]
+      callbacks:
+        on_left: "next_binding_mode"
+        on_middle: "toggle_label"
+        on_right: "disable_binding_mode"
+
+    # By default binding mode names are fetched from GlazeWM and "display_name" option takes priority over "name".
+  clock:
+    options:
+      calendar:
+        alignment: middle
+        blur: true
+        border_color: system
+        direction: down
+        extended: true
+        offset_left: 0
+        offset_top: 9
+        round_corners: true
+        round_corners_type: normal
+        show_week_numbers: false
+        show_years: false
+      callbacks:
+        on_left: toggle_label
+        on_middle: toggle_timer
+        on_right: toggle_calendar
+      label: <span></span> {%H:%M}
+      label_alt: <span></span> {%A, %d %B}
+      locale: ''
+      timezones: []
+      tooltip: true
+      update_interval: 1000
+    type: yasb.clock.ClockWidget
