@@ -1,0 +1,95 @@
+================================================================
+ ATALHOS DO GLAZEWM - WINDOWS 11
+ Arquivo base: wtm/config.yaml
+ Gerado em: 28/11/2026
+================================================================
+
+FOCAR JANELAS (mover o foco)
+----------------------------------------------------------------
+ Atalho                     Acao
+ -------------------------  ------------------------------------
+ Alt + H  /  Alt + Esq      Focar janela a esquerda
+ Alt + L  /  Alt + Dir      Focar janela a direita
+ Alt + K  /  Alt + Cima     Focar janela acima
+ Alt + J  /  Alt + Baixo    Focar janela abaixo
+
+MOVER JANELAS (trocar de posicao no tiling)
+----------------------------------------------------------------
+ Atalho                          Acao
+ ------------------------------  -----------------------------
+ Alt + Shift + H  /  Alt+Shift+Esq   Mover janela para esquerda
+ Alt + Shift + L  /  Alt+Shift+Dir   Mover janela para direita
+ Alt + Shift + K  /  Alt+Shift+Cima  Mover janela para cima
+ Alt + Shift + J  /  Alt+Shift+Baixo Mover janela para baixo
+
+REDIMENSIONAR (direto, +-2% por toque)
+----------------------------------------------------------------
+ Atalho     Acao
+ ---------  --------------------------------------------------
+ Alt + U    Diminuir largura (-2%)
+ Alt + P    Aumentar largura (+2%)
+ Alt + O    Aumentar altura (+2%)
+ Alt + I    Diminuir altura (-2%)
+
+MODO DE REDIMENSIONAMENTO (binding mode "resize")
+----------------------------------------------------------------
+ Atalho      Acao
+ ----------  -------------------------------------------------
+ Alt + R     Entrar no modo de resize
+ H / Esq     Diminuir largura (-2%)
+ L / Dir     Aumentar largura (+2%)
+ K / Cima    Aumentar altura (+2%)
+ J / Baixo   Diminuir altura (-2%)
+ Esc/Enter   Sair do modo de resize
+
+LAYOUT / TILING / JANELAS
+----------------------------------------------------------------
+ Atalho             Acao
+ -----------------  ------------------------------------------
+ Alt + Shift + P    Alternar direcao do tiling (horizontal/vertical)
+ Alt + Espaco       Alternar foco: tiling -> flutuante -> fullscreen
+ Alt + Shift + C    Alternar janela flutuante (centralizada)
+ Alt + Shift + T    Alternar janela para tiling
+ Alt + F            Alternar fullscreen
+ Alt + M            Minimizar janela
+ Alt + Shift + Q    Fechar janela em foco
+
+WORKSPACES
+----------------------------------------------------------------
+ Atalho             Acao
+ -----------------  ------------------------------------------
+ Alt + 1 ... 9      Focar workspace 1 a 9
+ Alt + S            Proximo workspace ativo
+ Alt + A            Workspace ativo anterior
+ Alt + D            Workspace usado recentemente (voltar)
+
+ Atalho                  Acao
+ ----------------------  ------------------------------------
+ Alt + Shift + 1 ... 9   Mover janela para workspace 1-9 e focar
+ Alt + Shift + A         Mover workspace para monitor a esquerda
+ Alt + Shift + F         Mover workspace para monitor a direita
+ Alt + Shift + D         Mover workspace para monitor acima
+ Alt + Shift + S         Mover workspace para monitor abaixo
+
+SISTEMA / COMANDOS
+----------------------------------------------------------------
+ Atalho             Acao
+ -----------------  ------------------------------------------
+ Alt + Enter        Abrir terminal CMD
+ Alt + Shift + R    Recarregar configuracao do GlazeWM
+ Alt + Shift + W    Redesenhar todas as janelas (redraw)
+ Alt + Shift + E    Sair do GlazeWM (wm-exit)
+
+OBSERVACOES
+----------------------------------------------------------------
+ - O atalho de pausar o GlazeWM (wm-toggle-pause) esta SEM tecla:
+   a linha 'alt+shift+p' esta comentada no config. Hoje Alt+Shift+P
+   esta sendo usado por "toggle-tiling-direction".
+ - "move --workspace N" + "focus --workspace N": move a janela para
+   o workspace e ja muda o foco para ele.
+ - Resize rapido usa passos de 2% (tanto os atalhos Alt+U/P/O/I
+   quanto o modo resize).
+ - Este arquivo cobre apenas o GlazeWM (wtm/config.yaml). Os atalhos
+   da barra Yasb estao em docs/atalhos-da-barra-caelestial-win.txt.
+
+================================================================
