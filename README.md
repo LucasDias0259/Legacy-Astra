@@ -9,6 +9,12 @@ cores acompanham o wallpaper atual através do
 > **Status:** beta. A configuração funciona, mas alguns widgets estão comentados
 > e o projeto ainda pode mudar bastante. Use como base e adapte ao seu setup.
 
+
+<img width="1917" height="1077" alt="Captura de tela 2026-12-02 211434" src="https://github.com/user-attachments/assets/07142fe4-beaf-41c6-95e6-7a40aa0cd704" />
+<hr>
+<img width="1802" height="1078" alt="Captura de tela 2026-11-29 154117" src="https://github.com/user-attachments/assets/dabe51c2-790f-43df-a78b-ab9bbe69575a" />
+
+
 ---
 
 ## Sumário
