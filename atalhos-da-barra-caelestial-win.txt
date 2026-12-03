@@ -1,7 +1,7 @@
 ================================================================
  ATALHOS DA BARRA CELESTIAL - WINDOWS 11 (YASB)
  Arquivo base: config.yaml
- Gerado em: 28/11/2026
+ Gerado em: 02/12/2026
 ================================================================
 
 ATALHOS DE TECLADO (keybindings)
@@ -23,9 +23,11 @@ ATALHOS DE TECLADO (keybindings)
  Alt + F6            Abre/fecha o menu de brilho       Brightness
 
  Alt + Q             Abre/fecha o Quick Launch         Quick Launch
-                     (busca de apps, na tela ativa)
+                     (busca de apps, na tela primaria)
  Ctrl + Alt + Espaco Abre/fecha o Quick Launch         Quick Launch
-                     (atalho alternativo, tela ativa)
+                     (atalho alternativo)
+ Win + Alt + Espaco  Abre/fecha o Quick Launch         Quick Launch
+                     (atalho alternativo)
 
  Alt + N             Abre/fecha o menu de notificacoes Notifications
                      (na tela ativa)
@@ -56,20 +58,29 @@ ACOES COM O MOUSE (callbacks)
                    Meio      Alternar rotulo
  Systray           Alt+Click Fixar/desafixar icone
  Show Keyboard     Esquerdo  Abrir teclado virtual (osk)
+ Clock             Esquerdo  Alternar rotulo/data
+                   Meio      Iniciar/parar timer
+                   Direito   Abrir calendario
  GlazeWM Binding   Esquerdo  Proximo binding mode
                    Direito   Desativar binding mode
 
-OBS.: O widget "Clock" nao esta listado em "widgets:" (so tem options),
-por isso seus cliques (esquerdo = rotulo, meio = timer, direito =
-calendario) podem nao funcionar ate o widget ser declarado.
+OBS.: Os widgets Wallpapers, Quick Launch, Volume, Battery, Bluetooth,
+Microphone, Power Plan e Notifications ficam dentro do grupo
+"caelestial-grouper" na barra. Por isso continuam ativos mesmo quando
+aparecem comentados na lista da direita do config.yaml.
 
 EXTRAS / OBSERVACOES
 ----------------------------------------------------------------
  - Niveis de brilho do Alt+F4 / Alt+F5:
    0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 (%)
- - Wallpapers usa o motor "wal" apos trocar a imagem:
+ - Wallpapers usa o motor "wal" (pywal16) apos trocar a imagem:
    wal -s -t -e -q -n -i {image}
- - O arquivo wtm/config.yaml (GlazeWM) tambem tem keybindings proprios,
-   separados destes atalhos da barra.
+   A opcao -n apenas gera a paleta, sem tentar definir o wallpaper.
+ - O estilo da barra fica em style.css (copiado como styles.css) e
+   importa a paleta de ~/.cache/wal/colors.css.
+ - O arquivo GlazeWM/config.yaml tem keybindings proprios, separados
+   destes atalhos da barra. Veja atalhos-glazewm.txt.
+ - Guia do wal/pywal: como-usar-wal-pywal.txt.
+ - Documentacao completa e instrucoes de instalacao: README.md.
 
 ================================================================

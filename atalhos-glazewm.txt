@@ -1,8 +1,15 @@
 ================================================================
  ATALHOS DO GLAZEWM - WINDOWS 11
- Arquivo base: wtm/config.yaml
- Gerado em: 28/11/2026
+ Arquivo base: GlazeWM/config.yaml
+ Destino: %USERPROFILE%\.glzr\glazewm\config.yaml
+ Gerado em: 02/12/2026
 ================================================================
+
+COMO APLICAR
+----------------------------------------------------------------
+ 1. Copie GlazeWM\config.yaml para %USERPROFILE%\.glzr\glazewm\.
+ 2. Rode "glazewm start" ou use Alt+Shift+R para recarregar.
+ 3. Os atalhos so funcionam com o GlazeWM em execucao.
 
 FOCAR JANELAS (mover o foco)
 ----------------------------------------------------------------
@@ -89,7 +96,12 @@ OBSERVACOES
    o workspace e ja muda o foco para ele.
  - Resize rapido usa passos de 2% (tanto os atalhos Alt+U/P/O/I
    quanto o modo resize).
- - Este arquivo cobre apenas o GlazeWM (wtm/config.yaml). Os atalhos
-   da barra Yasb estao em docs/atalhos-da-barra-caelestial-win.txt.
+ - O foco segue o cursor entre monitores (focus_follows_cursor e
+   cursor_jump com trigger 'monitor_focus').
+ - Gaps atuais: 18 px entre janelas e 14 px nas bordas da tela.
+ - Existem 9 workspaces fixos, nomeados de "1" a "9".
+ - Este arquivo cobre apenas o GlazeWM (GlazeWM/config.yaml). Os
+   atalhos da barra Yasb estao em atalhos-da-barra-caelestial-win.txt.
+ - Documentacao completa e instrucoes de instalacao: README.md.
 
 ================================================================
