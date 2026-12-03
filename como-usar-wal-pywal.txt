@@ -1,0 +1,284 @@
+================================================================
+ GUIA DO WAL E DO PYWAL - WINDOWS 11
+ Projeto: Caelestial W11 (YASB + GlazeWM)
+ Arquivo: como-usar-wal-pywal.txt
+ Gerado em: 02/12/2026
+================================================================
+
+1. O QUE E O PYWAL
+----------------------------------------------------------------
+O pywal16 e uma ferramenta que extrai uma paleta de cores de uma
+imagem (normalmente o wallpaper) e gera arquivos de tema para varios
+programas. Neste projeto ele e usado para colorir a barra do YASB.
+
+O comando instalado pelo pywal16 e:
+
+    wal
+
+Importante: no Windows use o pacote "pywal16". Ele e a versao com
+suporte a Windows do pywal original.
+
+    Site: https://github.com/eylles/pywal16
+    Versao testada neste projeto: 3.8.15
+
+
+2. INSTALACAO
+----------------------------------------------------------------
+Requisito: Python 3 instalado e disponivel no PATH.
+
+    pip install --user pywal16
+
+Teste a instalacao:
+
+    wal -h
+    wal -v
+
+Se "wal" nao for reconhecido:
+  - adicione a pasta Scripts do Python ao PATH;
+  - ou rode: python -m pip install --user pywal16
+  - feche e abra o terminal novamente.
+
+Com o Python da Microsoft Store, o caminho costuma ser parecido com:
+
+    %LOCALAPPDATA%\Packages\PythonSoftwareFoundation.Python.3.*\
+    LocalCache\local-packages\Python3*\Scripts
+
+Para descobrir o caminho real:
+
+    Get-Command wal
+
+
+3. COMO O PROJETO USA O PYWAL
+----------------------------------------------------------------
+Fluxo completo:
+
+    wallpaper
+        |
+        v
+    wal -i <imagem>
+        |
+        v
+    %USERPROFILE%\.cache\wal\colors.css
+        |
+        v
+    @import "../../.cache/wal/colors.css"   (styles.css do YASB)
+        |
+        v
+    variaveis --color0 ... --color15
+        |
+        v
+    style.css: --background, --accent, --text ...
+
+O style.css do repositorio comeca com:
+
+    @import "../../.cache/wal/colors.css";
+
+Esse caminho relativo funciona quando o arquivo esta em:
+
+    %USERPROFILE%\.config\yasb\styles.css
+
+O YASB recarrega o CSS sozinho se "watch_stylesheet: true" estiver
+no config.yaml.
+
+
+4. PASTAS IMPORTANTES
+----------------------------------------------------------------
+%USERPROFILE%\.config\wal
+    Configuracao do pywal. Guarda colorschemes e templates.
+    E a pasta "wal/" deste repositorio.
+
+%USERPROFILE%\.cache\wal
+    Saida gerada pelo wal. Aqui ficam colors.css, colors-yasb.css,
+    colors.sh, colors.json, etc. NAO edite esses arquivos: eles sao
+    recriados a cada execucao.
+
+%USERPROFILE%\.config\yasb
+    Configuracao do YASB (config.yaml e styles.css).
+
+
+5. COMANDOS BASICOS
+----------------------------------------------------------------
+Tabela de opcoes mais usadas:
+
+  Comando / opcao              O que faz
+  ---------------------------  -----------------------------------
+  wal -i "imagem.jpg"          Gera a paleta da imagem
+  wal -i "pasta"               Escolhe uma imagem da pasta
+  wal -i "pasta" --iterative   Percorre a pasta em ordem
+  wal -i "pasta" --recursive   Inclui subpastas
+  wal -n                       Nao define o wallpaper
+  wal -q                       Modo silencioso
+  wal -s                       Nao altera cores do terminal
+  wal -t                       Nao altera cores do TTY
+  wal -e                       Nao recarrega apps externos
+  wal -l                       Gera uma paleta clara
+  wal -p "nome"                Salva a paleta como tema
+  wal --theme                  Lista os temas disponiveis
+  wal --theme "nome"           Carrega um tema salvo
+  wal -R                       Restaura a paleta anterior
+  wal -w                       Usa o ultimo wallpaper
+  wal -c                       Limpa o cache de paletas
+  wal --preview                Mostra a paleta atual
+  wal -o "script"              Executa um script depois do wal
+  wal --cols16 [metodo]        Gera 16 cores (darken/lighten/...)
+  wal --saturate -1.0..1.0     Ajusta a saturacao
+  wal --contrast 1.0..21.0     Ajusta o contraste minimo
+  wal --backend                Lista os backends de extracao
+  wal -v                       Mostra a versao do wal
+  wal -h                       Mostra a ajuda completa
+
+Combinacao usada pela galeria de wallpapers do YASB:
+
+    wal -s -t -e -q -n -i {image}
+
+  -s  nao mexe nas cores do terminal
+  -t  nao mexe nas cores do TTY
+  -e  nao recarrega GTK/xrdb/i3/sway/polybar
+  -q  modo silencioso
+  -n  nao tenta definir o wallpaper
+  -i  imagem escolhida na galeria
+
+
+6. FLUXOS DE USO
+----------------------------------------------------------------
+
+6.1 Gerar a paleta de uma imagem
+    wal -i "C:\Users\SEU_USUARIO\Imagens\wallpaper.jpg"
+
+    Para apenas gerar as cores, sem tentar trocar o wallpaper:
+    wal -n -i "C:\Users\SEU_USUARIO\Imagens\wallpaper.jpg"
+
+6.2 Trocar pela galeria do YASB
+    Alt + F10 abre a galeria.
+    Ao escolher a imagem, o YASB executa o "run_after" do widget
+    wallpapers e a paleta e atualizada automaticamente.
+
+6.3 Usar o script pronto do repositorio
+    Edite a primeira linha de pywal\update-wallpaper.ps1:
+
+        $wallpaper = "$env:USERPROFILE\Imagens\meu-wallpaper.png"
+
+    Depois rode:
+
+        powershell -ExecutionPolicy Bypass -File .\pywal\update-wallpaper.ps1
+
+    O script chama "wal -i $wallpaper -n". Ele nao instala o pywal;
+    apenas executa o comando wal que ja deve estar no PATH.
+
+6.4 Salvar a paleta atual como tema
+    wal -p "meu-tema"
+
+    Isso salva em:
+        %USERPROFILE%\.config\wal\colorschemes\dark\
+
+    Se a paleta for clara (gerada com -l), salva em:
+        %USERPROFILE%\.config\wal\colorschemes\light\
+
+6.5 Carregar um tema salvo
+    wal --theme "meu-tema"
+
+6.6 Gerar um tema claro
+    wal -l -i "C:\...\wallpaper.jpg" -p "meu-tema-claro"
+
+6.7 Restaurar a paleta anterior
+    wal -R
+
+6.8 Usar o ultimo wallpaper
+    wal -w -n
+
+    O -w reaproveita o ultimo wallpaper usado e o -n evita tentar
+    defini-lo novamente.
+
+
+7. TEMPLATES PERSONALIZADOS
+----------------------------------------------------------------
+O pywal renderiza os arquivos de:
+
+    %USERPROFILE%\.config\wal\templates\
+
+para:
+
+    %USERPROFILE%\.cache\wal\
+
+A cada execucao. O arquivo de saida mantem o mesmo nome e o caminho
+relativo do template. Exemplo: um template chamado "meu-app.conf"
+gera "meu-app.conf" no cache. Os templates embutidos do pywal ja
+usam o prefixo "colors-", por isso existem colors.css,
+colors-yasb.css, colors-kitty.conf, etc.
+
+No repositorio, a pasta wal\templates\ esta vazia. Se voce criar
+templates ou temas, copie o conteudo para a pasta real:
+
+    Copy-Item .\wal\* "$env:USERPROFILE\.config\wal\" -Recurse -Force
+
+O pywal16 ja inclui um template para o YASB e gera:
+
+    %USERPROFILE%\.cache\wal\colors-yasb.css
+
+O style.css deste projeto usa colors.css. Se quiser usar a variante
+do YASB, troque a primeira linha de styles.css para:
+
+    @import "../../.cache/wal/colors-yasb.css";
+
+
+8. ARQUIVOS GERADOS EM .cache\wal
+----------------------------------------------------------------
+  colors.css        Variaveis CSS (usado pela barra)
+  colors-yasb.css   Variante pronta para o YASB
+  colors.sh         Variaveis para shell
+  colors.json       Paleta em JSON
+  colors            Lista com as 16 cores
+  colors.Xresources, colors-alacritty.*, colors-kitty.conf, ...
+                    Temas para outros programas
+
+Se algo parecer corrompido ou desatualizado, rode:
+
+    wal -c
+
+e gere a paleta novamente. O -c apaga o cache de paletas.
+
+
+9. PROBLEMAS COMUNS
+----------------------------------------------------------------
+"wal nao e reconhecido"
+  - O pywal16 nao esta instalado ou a pasta Scripts do Python nao
+    esta no PATH.
+  - Rode "pip install --user pywal16" e reabra o terminal.
+  - Confira com "Get-Command wal".
+
+"a barra nao muda de cor"
+  - Confira se %USERPROFILE%\.cache\wal\colors.css existe.
+  - Confira o @import no styles.css: ele precisa apontar para
+    ../../.cache/wal/colors.css.
+  - Confirme que o YASB esta carregando styles.css e nao style.css.
+  - Veja o log em %USERPROFILE%\.config\yasb\yasb.log.
+
+"a galeria troca o wallpaper mas nao a paleta"
+  - O comando run_after do widget wallpapers chama o wal.
+  - Confirme que o wal esta no PATH do processo do YASB.
+  - Teste o comando manualmente no PowerShell.
+
+"o script do pywal usa o wallpaper errado"
+  - Edite a variavel $wallpaper em pywal\update-wallpaper.ps1.
+
+"o tema salvo nao aparece"
+  - Rode "wal --theme" e veja a lista.
+  - Confira os arquivos em %USERPROFILE%\.config\wal\colorschemes\.
+  - Temas claros ficam em light\ e escuros em dark\.
+
+"cores estranhas ou muito claras/escuras"
+  - Tente outra imagem ou ajuste a extracao:
+    wal -i "imagem.jpg" --saturate 0.8 --contrast 3
+  - Use --cols16 lighten ou --cols16 darken para ajustar as 16 cores.
+  - Use --preview para conferir a paleta antes de aplicar.
+
+
+10. REFERENCIAS
+----------------------------------------------------------------
+  README.md                     Documentacao geral do projeto
+  atalhos-da-barra-caelestial-win.txt   Atalhos da barra
+  atalhos-glazewm.txt           Atalhos do GlazeWM
+  pywal16: https://github.com/eylles/pywal16
+  YASB:    https://github.com/amnweb/yasb
+
+================================================================
