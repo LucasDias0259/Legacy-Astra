@@ -1,6 +1,6 @@
-# Caelestial W11
+# Legacy Astralis W11
 
-Barra de status e *rice* para **Windows 11**, inspirada no tema **Caelestial**.
+Barra de status e *rice* para **Windows 11**, inspirada no tema **Legacy Astralis**.
 A interface é montada com [YASB](https://github.com/amnweb/yasb), o gerenciamento
 de janelas fica por conta do [GlazeWM](https://github.com/glzr-io/glazewm) e as
 cores acompanham o wallpaper atual através do
@@ -64,7 +64,7 @@ rice-bar-windows11/
 │   │   └── light/                         # Esquemas de cores claros (vazio)
 │   └── templates/                         # Templates personalizados do wal (vazio)
 ├── como-usar-wal-pywal.txt                 # Guia de uso do wal/pywal
-├── atalhos-da-barra-caelestial-win.txt    # Atalhos da barra YASB
+├── atalhos-da-barra-Legacy Astralis-win.txt    # Atalhos da barra YASB
 ├── atalhos-glazewm.txt                    # Atalhos do GlazeWM
 ├── LICENSE
 └── README.md
@@ -134,8 +134,8 @@ scoop update yasb glazewm
 ### 2. Clone o repositório
 
 ```powershell
-git clone https://github.com/lucasdias0259/bar-caelestial-w11-beta01.git
-cd bar-caelestial-w11-beta01
+git clone https://github.com/lucasdias0259/bar-Legacy Astralis-w11-beta01.git
+cd bar-Legacy Astralis-w11-beta01
 ```
 
 ### 3. Configure o YASB
@@ -379,11 +379,11 @@ de altura.
 | `lines` | Separador visual. |
 | `systray` | Ícones da bandeja do sistema. |
 | `media_lite` | Controle de mídia com capa e menu. |
-| `caelestial-grouper` | Agrupa os widgets compactos (veja abaixo). |
+| `Legacy Astralis-grouper` | Agrupa os widgets compactos (veja abaixo). |
 | `control_center` | Central de controle (rede, som, etc.). |
 | `power_menu` | Desligar, reiniciar, suspender. |
 
-O `caelestial-grouper` contém:
+O `Legacy Astralis-grouper` contém:
 
 ```yaml
 widgets:
@@ -399,7 +399,7 @@ widgets:
 ```
 
 > No `config.yaml` alguns desses widgets aparecem comentados na lista da
-> direita, mas continuam ativos porque estão dentro do `caelestial-grouper`.
+> direita, mas continuam ativos porque estão dentro do `Legacy Astralis-grouper`.
 
 ### Widgets opcionais
 
@@ -414,7 +414,7 @@ usar a integração com o GlazeWM na barra.
 
 A documentação completa está nos dois arquivos de texto:
 
-- [`atalhos-da-barra-caelestial-win.txt`](./atalhos-da-barra-caelestial-win.txt) — atalhos e cliques da barra YASB.
+- [`atalhos-da-barra-Legacy Astralis-win.txt`](./atalhos-da-barra-Legacy Astralis-win.txt) — atalhos e cliques da barra YASB.
 - [`atalhos-glazewm.txt`](./atalhos-glazewm.txt) — atalhos do GlazeWM.
 
 Resumo rápido da barra:
@@ -534,7 +534,7 @@ Se o seu Windows estiver em português, troque pelas strings equivalentes
 
 ## Créditos e licença
 
-- Tema inspirado no **Caelestial**.
+- Tema inspirado no **Legacy Astralis**.
 - Barra: [YASB](https://github.com/amnweb/yasb).
 - Tiling: [GlazeWM](https://github.com/glzr-io/glazewm).
 - Paleta dinâmica: [pywal16](https://github.com/eylles/pywal16).
