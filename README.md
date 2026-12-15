@@ -9,10 +9,14 @@ cores acompanham o wallpaper atual através do
 > **Status:** beta. A configuração funciona, mas alguns widgets estão comentados
 > e o projeto ainda pode mudar bastante. Use como base e adapte ao seu setup.
 
-
-<img width="1917" height="1077" alt="Captura de tela 2026-12-02 211434" src="https://github.com/user-attachments/assets/07142fe4-beaf-41c6-95e6-7a40aa0cd704" />
-<hr>
-<img width="1802" height="1078" alt="Captura de tela 2026-11-29 154117" src="https://github.com/user-attachments/assets/dabe51c2-790f-43df-a78b-ab9bbe69575a" />
+<img width="1917" height="1078" alt="Captura de tela 2026-12-15 022847" src="https://github.com/user-attachments/assets/f3fff47f-2ace-4373-bb5e-ae87d2167d5a" />
+<img width="1917" height="1078" alt="Captura de tela 2026-12-15 030934" src="https://github.com/user-attachments/assets/678fe785-b584-4395-a792-555783165c32" />
+<img width="1913" height="1073" alt="Captura de tela 2026-12-15 025301" src="https://github.com/user-attachments/assets/0354d245-01cc-496d-9b23-6b33e52b66e5" />
+<img width="1906" height="1065" alt="Captura de tela 2026-12-15 024920" src="https://github.com/user-attachments/assets/c14fb39c-fd0d-4a21-9743-86fe21a6ed65" />
+<img width="1916" height="1078" alt="Captura de tela 2026-12-15 024907" src="https://github.com/user-attachments/assets/eb6de6c7-4e5d-42ca-b412-60a2d533a2f7" />
+<img width="1916" height="1078" alt="Captura de tela 2026-12-15 024853" src="https://github.com/user-attachments/assets/abf012c7-76ee-4439-86e8-12314fab7469" />
+<img width="1917" height="1078" alt="Captura de tela 2026-12-15 024839" src="https://github.com/user-attachments/assets/b04da29f-638f-4ca8-a8d3-8ff6835e4d93" />
+<img width="1897" height="1078" alt="Captura de tela 2026-12-15 024821" src="https://github.com/user-attachments/assets/932dadec-e8cf-483f-9082-9d017c145bfd" />
 
 
 ---
