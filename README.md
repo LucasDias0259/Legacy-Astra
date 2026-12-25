@@ -1,4 +1,7 @@
 # Legacy Astralis W11
+Sejam Bem Vindos Ao Legacy Astralis
+uma inspiração baseada no caelestial shell de forma nativa para w11 com o yasb bar
+atualizado em 25/12/2026 primeira release em 2027
 
 Barra de status e *rice* para **Windows 11**, inspirada no tema **Legacy Astralis**.
 A interface é montada com [YASB](https://github.com/amnweb/yasb), o gerenciamento
@@ -6,17 +9,10 @@ de janelas fica por conta do [GlazeWM](https://github.com/glzr-io/glazewm) e as
 cores acompanham o wallpaper atual através do
 [pywal16](https://github.com/eylles/pywal16).
 
-> **Status:** beta. A configuração funciona, mas alguns widgets estão comentados
+> **Status:** beta quase finalizada modificações ainda a ser adicionadas + script de powershell e pywal. A configuração funciona, mas alguns widgets estão comentados
 > e o projeto ainda pode mudar bastante. Use como base e adapte ao seu setup.
 
-<img width="1917" height="1078" alt="Captura de tela 2026-12-15 022847" src="https://github.com/user-attachments/assets/f3fff47f-2ace-4373-bb5e-ae87d2167d5a" />
-<img width="1917" height="1078" alt="Captura de tela 2026-12-15 030934" src="https://github.com/user-attachments/assets/678fe785-b584-4395-a792-555783165c32" />
-<img width="1913" height="1073" alt="Captura de tela 2026-12-15 025301" src="https://github.com/user-attachments/assets/0354d245-01cc-496d-9b23-6b33e52b66e5" />
-<img width="1906" height="1065" alt="Captura de tela 2026-12-15 024920" src="https://github.com/user-attachments/assets/c14fb39c-fd0d-4a21-9743-86fe21a6ed65" />
-<img width="1916" height="1078" alt="Captura de tela 2026-12-15 024907" src="https://github.com/user-attachments/assets/eb6de6c7-4e5d-42ca-b412-60a2d533a2f7" />
-<img width="1916" height="1078" alt="Captura de tela 2026-12-15 024853" src="https://github.com/user-attachments/assets/abf012c7-76ee-4439-86e8-12314fab7469" />
-<img width="1917" height="1078" alt="Captura de tela 2026-12-15 024839" src="https://github.com/user-attachments/assets/b04da29f-638f-4ca8-a8d3-8ff6835e4d93" />
-<img width="1897" height="1078" alt="Captura de tela 2026-12-15 024821" src="https://github.com/user-attachments/assets/932dadec-e8cf-483f-9082-9d017c145bfd" />
+<img width="1917" height="1078" alt="Captura de tela 2026-12-25 003315" src="https://github.com/user-attachments/assets/89fa9d6d-dc47-4171-b0ea-38215fc4219f" />
 
 
 ---
